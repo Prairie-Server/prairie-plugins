@@ -4,6 +4,7 @@ go 1.26.0
 
 require (
 	github.com/prairie-server/prairie-plugin-sdk v0.12.1-0.20261012211536-3ea8c11a9099
+	golang.org/x/mod v0.43.0
 	google.golang.org/protobuf v1.36.11
 )
 
