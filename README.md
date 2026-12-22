@@ -28,8 +28,9 @@ go run ./cmd/update-catalog \
 ```
 
 For a private source repository, provide `GITHUB_TOKEN` through your normal
-secret-injection workflow. The command rewrites `manifest.json`; review or
-discard that diff after the check.
+secret-injection workflow. The command rewrites `manifest.json` and records the
+release in `releases/<plugin-id>/<version>.json`; review or discard both after the
+check.
 
 ## Development
 
