@@ -1,0 +1,111 @@
+{
+  "manifest": {
+    "plugin_id": "prairie.sportarr",
+    "version": "1.0.7",
+    "prairie_api_version": "v1",
+    "supported_platforms": [
+      {
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      {
+        "os": "freebsd",
+        "arch": "amd64"
+      },
+      {
+        "os": "freebsd",
+        "arch": "arm64"
+      },
+      {
+        "os": "linux",
+        "arch": "amd64"
+      },
+      {
+        "os": "linux",
+        "arch": "arm64"
+      }
+    ],
+    "capabilities": [
+      {
+        "type": "metadata_provider.v1",
+        "id": "sportarr",
+        "display_name": "Sportarr",
+        "description": "Sportarr — metadata for sports leagues as TV shows.",
+        "metadata": {
+          "default_enabled": false,
+          "default_priority": {
+            "episode": 50,
+            "season": 50,
+            "series": 50
+          }
+        }
+      }
+    ],
+    "global_config_schema": [
+      {
+        "key": "sportarr",
+        "title": "Sportarr",
+        "description": "Configure Sportarr API access",
+        "json_schema": "{\"type\":\"object\",\"properties\":{\"base_url\":{\"type\":\"string\"},\"api_key\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+        "admin_form": {
+          "fields": [
+            {
+              "key": "base_url",
+              "label": "Base URL",
+              "description": "Sportarr instance URL. Defaults to https://sportarr.net if left empty.",
+              "control": 1,
+              "placeholder": "https://sportarr.net"
+            },
+            {
+              "key": "api_key",
+              "label": "API Key",
+              "description": "API key for protected image endpoints on a self-hosted Sportarr instance.",
+              "control": 3,
+              "secret": true
+            }
+          ]
+        }
+      }
+    ],
+    "presentation": {
+      "display_name": "Sportarr Metadata",
+      "summary": "Build sports libraries from Sportarr league, season, and event metadata.",
+      "description_markdown": "Maps Sportarr leagues to series, seasons to seasons, and events to episodes so sports libraries behave like familiar TV libraries in Prairie. The provider is installed disabled by default so administrators can opt in where it fits their library layout.",
+      "setup_markdown": "Install the plugin, configure the Sportarr base URL if you do not use `https://sportarr.net`, and add the instance API key when its protected image API is enabled. Then enable **Sportarr Metadata** in the metadata provider chain for the relevant sports library.",
+      "homepage_url": "https://sportarr.net",
+      "source_url": "https://github.com/prairie-server/prairie-plugin-metadata-sportarr",
+      "support_url": "https://github.com/prairie-server/prairie-plugin-metadata-sportarr/issues",
+      "changelog_url": "https://github.com/prairie-server/prairie-plugin-metadata-sportarr/releases",
+      "publisher_name": "Prairie",
+      "publisher_url": "https://github.com/prairie-server",
+      "license_spdx": "AGPL-3.0-or-later"
+    }
+  },
+  "repo_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr",
+  "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr/releases/download/v1.0.7/checksums.txt",
+  "bundle_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr/releases/download/v1.0.7/plugin.sigstore.json",
+  "binaries": {
+    "darwin/arm64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr/releases/download/v1.0.7/plugin-darwin-arm64",
+      "checksum": "a8ee754ae548963ddfced3e5ee160ebbb31249e776825e90296562b96eca2a00"
+    },
+    "freebsd/amd64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr/releases/download/v1.0.7/plugin-freebsd-amd64",
+      "checksum": "6b78035ca1e49596adf78ea90cf1d5ce7e51160b27939fa73f9588542a4bc489"
+    },
+    "freebsd/arm64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr/releases/download/v1.0.7/plugin-freebsd-arm64",
+      "checksum": "d565cc115c393d0fcf5186129e07ce7ea53cb675c7fb8e1d22e76d17331f3d86"
+    },
+    "linux/amd64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr/releases/download/v1.0.7/plugin-linux-amd64",
+      "checksum": "37756e981bdb0c823360c726bd5cd1867c6671367bc0109e625fb756e3c35c22"
+    },
+    "linux/arm64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-sportarr/releases/download/v1.0.7/plugin-linux-arm64",
+      "checksum": "0cc0038756b43b13b9cb16c579434acc68b58ccde2543ca0bfe69ffc904af1e9"
+    }
+  },
+  "tag": "v1.0.7",
+  "source_commit": "888f7d5bad689ae34edf30913adc30011c9abe68"
+}
