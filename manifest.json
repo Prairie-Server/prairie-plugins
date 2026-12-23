@@ -132,11 +132,19 @@
     {
       "manifest": {
         "plugin_id": "prairie.auth.ldap",
-        "version": "0.1.0",
+        "version": "0.2.1",
         "prairie_api_version": "v1",
         "supported_platforms": [
           {
             "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
             "arch": "arm64"
           },
           {
@@ -155,7 +163,8 @@
             "display_name": "LDAP",
             "description": "Username and password sign-in against an LDAP directory.",
             "metadata": {
-              "connection_test": true
+              "connection_test": true,
+              "group_membership": true
             },
             "auth_modes": [
               "password"
@@ -548,28 +557,42 @@
           "summary": "Let people sign in to Prairie with their LDAP or Active Directory password.",
           "description_markdown": "Checks usernames and passwords against an LDAP directory such as lldap, the authentik LDAP outpost, Active Directory, Samba, FreeIPA, OpenLDAP, Kanidm, or GLAuth. Group rules decide who may sign in and who becomes a Prairie admin. Prairie re-checks signed-in accounts against the directory, every 12 hours by default (configurable in Prairie). When someone is deleted, disabled, or removed from the allowed groups in the directory, the next re-check ends their Prairie sessions and updates their role.",
           "setup_markdown": "1. Pick the **directory type** and enter the directory URL, the service account, and the user base DN.\n2. Optionally list **allowed groups** and **admin groups**.\n3. Run the connection test, with a test username, before enabling sign-in.\n\nUse `ldaps://` or StartTLS: the plugin sends each password to the directory to verify it.",
-          "homepage_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap",
-          "source_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap",
-          "support_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/issues",
-          "changelog_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases",
+          "homepage_url": "https://github.com/prairie-server/prairie-plugin-auth-ldap",
+          "source_url": "https://github.com/prairie-server/prairie-plugin-auth-ldap",
+          "support_url": "https://github.com/prairie-server/prairie-plugin-auth-ldap/issues",
+          "changelog_url": "https://github.com/prairie-server/prairie-plugin-auth-ldap/releases",
           "publisher_name": "Prairie",
-          "publisher_url": "https://github.com/Prairie-Server",
+          "publisher_url": "https://github.com/prairie-server",
           "license_spdx": "AGPL-3.0-or-later"
         }
       },
       "repo_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap",
-      "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.1.0/checksums.txt",
+      "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.2.1/checksums.txt",
+      "bundle_url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.2.1/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.1.0/plugin-darwin-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.2.1/plugin-darwin-arm64",
+          "checksum": "66071016b021dcbe5c0159d935eb4555dbb363148850bc0592556a13414911da"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.2.1/plugin-freebsd-amd64",
+          "checksum": "6de281d13e5b8b89a0142a69e0ba52af432ba0e6ac5fb1da4f9c7dd3082ad59f"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.2.1/plugin-freebsd-arm64",
+          "checksum": "93f56dbdb7b03ef4771a213fa27fc66d3ac4261316018fca154a45c09ecb6270"
         },
         "linux/amd64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.1.0/plugin-linux-amd64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.2.1/plugin-linux-amd64",
+          "checksum": "10b5421781d81a26ef8fafa4ac9a4128620f429e2b7d18d31e6df653641e10bd"
         },
         "linux/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.1.0/plugin-linux-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-auth-ldap/releases/download/v0.2.1/plugin-linux-arm64",
+          "checksum": "143b5ff900ecf9a7ce744349a365d06dbe615e13019288c35e46f543ac3a4392"
         }
-      }
+      },
+      "tag": "v0.2.1",
+      "source_commit": "5d74d2677c13d169764795455fe91d3b7be3bbb7"
     },
     {
       "manifest": {
