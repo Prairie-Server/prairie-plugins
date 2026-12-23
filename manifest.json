@@ -2676,11 +2676,19 @@
     {
       "manifest": {
         "plugin_id": "prairie.watchprovider.simkl",
-        "version": "0.4.0",
+        "version": "0.5.3",
         "prairie_api_version": "v1",
         "supported_platforms": [
           {
             "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
             "arch": "arm64"
           },
           {
@@ -2726,6 +2734,15 @@
               "sync_dropped": true,
               "rating_export_requires_watched": [
                 1
+              ],
+              "connection_settings": [
+                {
+                  "key": "track_rewatches",
+                  "label": "Log rewatches",
+                  "description": "Send another play of a title you already watched to Simkl as a rewatch. Applies to exported plays and finished playback. Needs Simkl PRO or VIP; a free account records nothing extra.",
+                  "type": 1,
+                  "default_value": false
+                }
               ]
             }
           }
@@ -2764,27 +2781,41 @@
           "description_markdown": "Imports watched movies and episodes, resume progress, the plan-to-watch list, dropped shows, and movie and series ratings from Simkl, anime included. Exports watched and unwatched titles, plan-to-watch changes, dropped shows, and ratings, and forwards live playback start, pause, and stop events. A movie rating is sent once the profile has watched the movie.",
           "setup_markdown": "Create an app at [simkl.com/settings/developer](https://simkl.com/settings/developer/), choosing the **TV, devices \u0026 command line** type, and enter its client ID in this plugin's settings. Then connect each Prairie profile from its watch-provider settings: Prairie shows a code to enter at simkl.com/pin. If profiles already connected through an older AUTH V1 app, keep its client ID and enter the new app's client ID as the AUTH V2 client ID instead.",
           "homepage_url": "https://simkl.com",
-          "source_url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl",
-          "support_url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/issues",
-          "changelog_url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases",
-          "publisher_name": "Prairie Server",
-          "publisher_url": "https://github.com/Prairie-Server",
+          "source_url": "https://github.com/prairie-server/prairie-plugin-watchprovider-simkl",
+          "support_url": "https://github.com/prairie-server/prairie-plugin-watchprovider-simkl/issues",
+          "changelog_url": "https://github.com/prairie-server/prairie-plugin-watchprovider-simkl/releases",
+          "publisher_name": "Prairie",
+          "publisher_url": "https://github.com/prairie-server",
           "license_spdx": "AGPL-3.0-only"
         }
       },
       "repo_url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl",
-      "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.4.0/checksums.txt",
+      "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.5.3/checksums.txt",
+      "bundle_url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.5.3/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.4.0/plugin-darwin-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.5.3/plugin-darwin-arm64",
+          "checksum": "1054488b838cdf89e87e2b2a695cdeb4935210a5d01d766ca482c1188c551ad1"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.5.3/plugin-freebsd-amd64",
+          "checksum": "c137de4a58d1a996721a62ee4f8a6b70ba63f9a7c711a77d3cb1680d5bb4b92e"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.5.3/plugin-freebsd-arm64",
+          "checksum": "6a324e46a194947417a105ba94e730c5760ca856965a0b7b49de7e39760ae15f"
         },
         "linux/amd64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.4.0/plugin-linux-amd64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.5.3/plugin-linux-amd64",
+          "checksum": "44f1cfae5d3e33e9d4ef73c4d32cf92599be207655ac145e14887e076c776a94"
         },
         "linux/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.4.0/plugin-linux-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-watchprovider-simkl/releases/download/v0.5.3/plugin-linux-arm64",
+          "checksum": "fa66a44e054bbdcf6484bba744f64b0f730800ca5634dbd138e1655ff1c6bf5d"
         }
-      }
+      },
+      "tag": "v0.5.3",
+      "source_commit": "d22593acc09256eb6cc1e47d9346ed721a57b93c"
     },
     {
       "manifest": {
