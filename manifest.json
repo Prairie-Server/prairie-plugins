@@ -1167,11 +1167,19 @@
     {
       "manifest": {
         "plugin_id": "prairie.ebook-metadata",
-        "version": "0.1.1",
+        "version": "0.1.6",
         "prairie_api_version": "v1",
         "supported_platforms": [
           {
             "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
             "arch": "arm64"
           },
           {
@@ -1278,28 +1286,42 @@
           "summary": "Enrich ebook libraries with book metadata from public and credentialed sources.",
           "description_markdown": "Searches OpenLibrary, Google Books, ISBNdb, Hardcover, Goodreads, Amazon, Anna's Archive, Project Gutenberg, BookBrainz, FantasticFiction, ISFDB, LibraryThing, Internet Archive, WorldCat, and Douban. Results include book identity, descriptions, contributors, and artwork.",
           "setup_markdown": "Install the plugin and add **Ebook Metadata** to an ebook library's metadata provider chain. Optionally limit `enabled_sources`, set a regional hint, or add API keys for Google Books, ISBNdb, and Hardcover. Sources that require a key are skipped until one is configured.",
-          "homepage_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook",
-          "source_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook",
-          "support_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/issues",
-          "changelog_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases",
+          "homepage_url": "https://github.com/prairie-server/prairie-plugin-metadata-ebook",
+          "source_url": "https://github.com/prairie-server/prairie-plugin-metadata-ebook",
+          "support_url": "https://github.com/prairie-server/prairie-plugin-metadata-ebook/issues",
+          "changelog_url": "https://github.com/prairie-server/prairie-plugin-metadata-ebook/releases",
           "publisher_name": "Prairie",
-          "publisher_url": "https://github.com/Prairie-Server",
+          "publisher_url": "https://github.com/prairie-server",
           "license_spdx": "NOASSERTION"
         }
       },
       "repo_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook",
-      "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.1/checksums.txt",
+      "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.6/checksums.txt",
+      "bundle_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.6/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.1/plugin-darwin-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.6/plugin-darwin-arm64",
+          "checksum": "3f5bd422a2e2274de51fbc8efa3d9635bf550f3cb0068114e2fc64a49ed7f33d"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.6/plugin-freebsd-amd64",
+          "checksum": "7c3befd839710ffa74c0274cf25e8fe447843144daaa06fc25824f49ffc29a8f"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.6/plugin-freebsd-arm64",
+          "checksum": "d86fd1b621927d1a838b7d0e07a3e9526161d8398da753baaf6646dc96cc2d9b"
         },
         "linux/amd64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.1/plugin-linux-amd64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.6/plugin-linux-amd64",
+          "checksum": "35bc39e606904832d9e6b98e8b57077b824e907e6be3774e3ec9a03fe9ffff55"
         },
         "linux/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.1/plugin-linux-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-ebook/releases/download/v0.1.6/plugin-linux-arm64",
+          "checksum": "2ba84a6b8a49208b527e30d27a725b2865578152847c3c4735bd229164ca5243"
         }
-      }
+      },
+      "tag": "v0.1.6",
+      "source_commit": "09ac37a76dc35d18092a4329ffa11aeabae041c2"
     },
     {
       "manifest": {
