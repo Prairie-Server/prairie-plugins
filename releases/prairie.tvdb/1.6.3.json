@@ -1,0 +1,150 @@
+{
+  "manifest": {
+    "plugin_id": "prairie.tvdb",
+    "version": "1.6.3",
+    "prairie_api_version": "v1",
+    "supported_platforms": [
+      {
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      {
+        "os": "freebsd",
+        "arch": "amd64"
+      },
+      {
+        "os": "freebsd",
+        "arch": "arm64"
+      },
+      {
+        "os": "linux",
+        "arch": "amd64"
+      },
+      {
+        "os": "linux",
+        "arch": "arm64"
+      }
+    ],
+    "capabilities": [
+      {
+        "type": "metadata_provider.v1",
+        "id": "tvdb",
+        "display_name": "TVDB",
+        "description": "TheTVDB — metadata for TV series.",
+        "metadata": {
+          "default_priority": {
+            "episode": 2,
+            "season": 2,
+            "series": 2
+          },
+          "episode_orders": true
+        }
+      },
+      {
+        "type": "image_resolver.v1",
+        "id": "tvdb",
+        "display_name": "TVDB Images",
+        "description": "Resolves tvdb:// image paths to TheTVDB image URLs.",
+        "metadata": {
+          "priority": 100,
+          "schemes": [
+            "tvdb"
+          ]
+        }
+      }
+    ],
+    "global_config_schema": [
+      {
+        "key": "api_key",
+        "title": "TVDB API key",
+        "description": "TheTVDB v4 API key used for authenticated requests.",
+        "json_schema": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}},\"required\":[\"value\"],\"additionalProperties\":false}",
+        "required": true,
+        "admin_form": {
+          "fields": [
+            {
+              "key": "value",
+              "label": "API key",
+              "control": 3,
+              "secret": true
+            }
+          ],
+          "submit_label": "Save TVDB API key"
+        }
+      },
+      {
+        "key": "metadata_proxy",
+        "title": "Metadata Proxy",
+        "description": "Route TVDB requests through a TVDB-compatible metadata proxy instead of calling TVDB directly. A caching proxy lets many installations share one set of upstream requests, so scans hit TVDB far less often. Prairie does not operate a shared proxy; point this at one you run or trust. Turn it off to call TVDB directly.",
+        "json_schema": "{\"type\":\"object\",\"properties\":{\"enabled\":{\"type\":\"boolean\"},\"url\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+        "admin_form": {
+          "fields": [
+            {
+              "key": "enabled",
+              "label": "Use metadata proxy",
+              "description": "When on, this plugin sends TVDB requests to the proxy URL below instead of api4.thetvdb.com.",
+              "control": 5,
+              "default_value": false
+            },
+            {
+              "key": "url",
+              "label": "Proxy URL",
+              "description": "Base URL of the metadata proxy, for example https://metadata.example.org. Must use https; http is accepted only for localhost. Leave blank to call TVDB directly.",
+              "control": 1,
+              "placeholder": "https://metadata.example.org",
+              "show_when": [
+                {
+                  "field": "enabled",
+                  "equals": [
+                    "true"
+                  ]
+                }
+              ]
+            }
+          ],
+          "submit_label": "Save proxy settings"
+        }
+      }
+    ],
+    "presentation": {
+      "display_name": "TVDB Metadata",
+      "summary": "Fetch series, season, episode, and artwork metadata from TheTVDB.",
+      "description_markdown": "Provides television metadata for series, seasons, and episodes, plus image resolution for TVDB artwork stored by Prairie. It complements other providers when a library relies on TVDB identities or ordering.",
+      "setup_markdown": "TVDB Metadata is installed as a default Prairie plugin. Add or enable **TVDB** in a television library's metadata provider chain.\n\nOperators must configure a **TVDB API key** for the plugin to authenticate with TheTVDB.",
+      "homepage_url": "https://thetvdb.com",
+      "source_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb",
+      "support_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/issues",
+      "changelog_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases",
+      "publisher_name": "Prairie",
+      "publisher_url": "https://github.com/Prairie-Server",
+      "license_spdx": "AGPL-3.0-or-later"
+    }
+  },
+  "repo_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb",
+  "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases/download/v1.6.3/checksums.txt",
+  "bundle_url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases/download/v1.6.3/plugin.sigstore.json",
+  "binaries": {
+    "darwin/arm64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases/download/v1.6.3/plugin-darwin-arm64",
+      "checksum": "c3fe6b523886170adbd77ffc806cc974028b48c76c2ae1000e2593065416deb9"
+    },
+    "freebsd/amd64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases/download/v1.6.3/plugin-freebsd-amd64",
+      "checksum": "4578781df4c591f65cc90f2518bfa2467af83000a53b574c21395a72323774d6"
+    },
+    "freebsd/arm64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases/download/v1.6.3/plugin-freebsd-arm64",
+      "checksum": "2b74149f70b312fc89a65e9742c53bbacad85325770c6503b1f2316447476737"
+    },
+    "linux/amd64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases/download/v1.6.3/plugin-linux-amd64",
+      "checksum": "d3d15e52c88562e0024dd5086284a85da5ddfe6604291f4d0b080000ed99582e"
+    },
+    "linux/arm64": {
+      "url": "https://github.com/Prairie-Server/prairie-plugin-metadata-tvdb/releases/download/v1.6.3/plugin-linux-arm64",
+      "checksum": "57d67de862a2a24675b10a2c7a245432121fa9b934450a57a55aa9e02107680b"
+    }
+  },
+  "tag": "v1.6.3",
+  "source_commit": "3fb96f554fdbee029a7ee5debfdc697f524fe022"
+}
