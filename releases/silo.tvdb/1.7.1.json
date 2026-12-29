@@ -1,0 +1,97 @@
+{
+  "manifest": {
+    "plugin_id": "silo.tvdb",
+    "version": "1.7.1",
+    "silo_api_version": "v1",
+    "supported_platforms": [
+      {
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      {
+        "os": "freebsd",
+        "arch": "amd64"
+      },
+      {
+        "os": "freebsd",
+        "arch": "arm64"
+      },
+      {
+        "os": "linux",
+        "arch": "amd64"
+      },
+      {
+        "os": "linux",
+        "arch": "arm64"
+      }
+    ],
+    "capabilities": [
+      {
+        "type": "metadata_provider.v1",
+        "id": "tvdb",
+        "display_name": "TVDB",
+        "description": "TheTVDB — metadata for TV series.",
+        "metadata": {
+          "default_priority": {
+            "episode": 2,
+            "season": 2,
+            "series": 2
+          },
+          "episode_orders": true
+        }
+      },
+      {
+        "type": "image_resolver.v1",
+        "id": "tvdb",
+        "display_name": "TVDB Images",
+        "description": "Resolves tvdb:// image paths to TheTVDB image URLs.",
+        "metadata": {
+          "priority": 100,
+          "schemes": [
+            "tvdb"
+          ]
+        }
+      }
+    ],
+    "presentation": {
+      "display_name": "TVDB Metadata",
+      "summary": "Fetch series, season, episode, and artwork metadata from TheTVDB.",
+      "description_markdown": "Provides television metadata for series, seasons, and episodes, plus image resolution for TVDB artwork stored by Silo. It complements other providers when a library relies on TVDB identities or ordering.",
+      "setup_markdown": "TVDB Metadata is installed as a default Silo plugin. Add or enable **TVDB** in a television library's metadata provider chain; no plugin-specific configuration is required.",
+      "homepage_url": "https://thetvdb.com",
+      "source_url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb",
+      "support_url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/issues",
+      "changelog_url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases",
+      "publisher_name": "Silo",
+      "publisher_url": "https://github.com/Silo-Server",
+      "license_spdx": "AGPL-3.0-or-later"
+    }
+  },
+  "repo_url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb",
+  "checksums_url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases/download/v1.7.1/checksums.txt",
+  "bundle_url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases/download/v1.7.1/plugin.sigstore.json",
+  "binaries": {
+    "darwin/arm64": {
+      "url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases/download/v1.7.1/plugin-darwin-arm64",
+      "checksum": "09c90fc64c5481dfdbfec873323ea207d08c35385184cebbf4535e9c53fa5b01"
+    },
+    "freebsd/amd64": {
+      "url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases/download/v1.7.1/plugin-freebsd-amd64",
+      "checksum": "ff194ba14fd7df5fbd711a23acc9a035aba064637c9467a9e8bf13562b8567f5"
+    },
+    "freebsd/arm64": {
+      "url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases/download/v1.7.1/plugin-freebsd-arm64",
+      "checksum": "38df75702260426778fc4d10981a87e03414b8d64b8b6f382b6df4191be2e296"
+    },
+    "linux/amd64": {
+      "url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases/download/v1.7.1/plugin-linux-amd64",
+      "checksum": "53e4218c33b1c567bc7b1d3a4e67ef88bbcac7683a0104c31a14e68527f0c917"
+    },
+    "linux/arm64": {
+      "url": "https://github.com/Silo-Server/silo-plugin-metadata-tvdb/releases/download/v1.7.1/plugin-linux-arm64",
+      "checksum": "ecb543bf33b63b21b75a8a06614e094614a6244f03ff5314dfc17862369911fd"
+    }
+  },
+  "tag": "v1.7.1",
+  "source_commit": "49cb145d1fafba82fbd2f172398f293d525f04aa"
+}
