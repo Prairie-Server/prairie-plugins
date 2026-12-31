@@ -17,6 +17,8 @@ var officialPluginRepos = map[string]string{
 	"prairie.ebook-metadata":        "Prairie-Server/prairie-plugin-metadata-ebook",
 	"prairie.manga-metadata":        "Prairie-Server/prairie-plugin-metadata-manga",
 	"prairie.mdblist":               "Prairie-Server/prairie-plugin-metadata-mdblist",
+	"prairie.requests.arr":          "Prairie-Server/prairie-plugin-requests-arr",
+	"prairie.requests.seerr":        "Prairie-Server/prairie-plugin-requests-seerr",
 	"prairie.sportarr":              "Prairie-Server/prairie-plugin-metadata-sportarr",
 	"prairie.theintrodb":            "Prairie-Server/prairie-plugin-markers-theintrodb",
 	"prairie.tmdb":                  "Prairie-Server/prairie-plugin-metadata-tmdb",

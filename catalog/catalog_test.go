@@ -449,7 +449,7 @@ func TestCheckOfficialRepo(t *testing.T) {
 		{"another official repository", "prairie.tmdb", "Prairie-Server/prairie-plugin-metadata-tvdb", true},
 		{"same name in another owner", "prairie.tmdb", "Prairie-Community/prairie-plugin-metadata-tmdb", true},
 		{"different spelling", "prairie.tmdb", "prairie-server/prairie-plugin-metadata-tmdb", true},
-		{"plugin not in the table", "prairie.requests.arr", "Prairie-Community/prairie-plugins-requests-arr", true},
+		{"plugin not in the table", "prairie.unlisted", "Prairie-Server/prairie-plugin-unlisted", true},
 		{"empty plugin ID", "", "Prairie-Server/prairie-plugin-metadata-tmdb", true},
 	}
 	for _, tt := range tests {
@@ -556,7 +556,7 @@ func TestOfficialTableIsOneToOne(t *testing.T) {
 			t.Fatalf("OfficialPluginID(%q) = %q, %v; want %q", repo, got, err, pluginID)
 		}
 	}
-	if _, err := OfficialPluginID("Prairie-Community/prairie-plugins-requests-arr"); err == nil {
+	if _, err := OfficialPluginID("Prairie-Server/prairie-plugin-unlisted"); err == nil {
 		t.Fatal("OfficialPluginID accepted a repository outside the table")
 	}
 }
