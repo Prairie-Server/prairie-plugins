@@ -1618,7 +1618,7 @@
     {
       "manifest": {
         "plugin_id": "prairie.requests.arr",
-        "version": "0.1.0",
+        "version": "0.1.16",
         "prairie_api_version": "v1",
         "supported_platforms": [
           {
@@ -1632,6 +1632,14 @@
           {
             "os": "darwin",
             "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "arm64"
           }
         ],
         "capabilities": [
@@ -1644,12 +1652,13 @@
               {
                 "key": "connection",
                 "title": "Connection",
-                "json_schema": "{\"type\":\"object\",\"properties\":{\"service_kind\":{\"type\":\"string\"},\"root_folder\":{\"type\":\"string\"},\"quality_profile_id\":{\"type\":\"integer\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"is_default\":{\"type\":\"boolean\"},\"is_4k\":{\"type\":\"boolean\"},\"is_default_4k\":{\"type\":\"boolean\"},\"search_on_add\":{\"type\":\"boolean\"},\"minimum_availability\":{\"type\":\"string\"},\"series_type\":{\"type\":\"string\"},\"season_folder\":{\"type\":\"boolean\"},\"anime_enabled\":{\"type\":\"boolean\"},\"anime_root_folder\":{\"type\":\"string\"},\"anime_quality_profile_id\":{\"type\":\"integer\"},\"anime_tags\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}",
+                "json_schema": "{\"type\":\"object\",\"properties\":{\"service_kind\":{\"type\":\"string\"},\"root_folder\":{\"type\":\"string\"},\"quality_profile_id\":{\"type\":\"integer\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"is_default\":{\"type\":\"boolean\"},\"is_4k\":{\"type\":\"boolean\"},\"is_default_4k\":{\"type\":\"boolean\"},\"search_on_add\":{\"type\":\"boolean\"},\"monitor\":{\"type\":\"string\"},\"minimum_availability\":{\"type\":\"string\"},\"series_type\":{\"type\":\"string\"},\"season_folder\":{\"type\":\"boolean\"},\"metadata_language\":{\"type\":\"integer\"},\"anime_enabled\":{\"type\":\"boolean\"},\"anime_root_folder\":{\"type\":\"string\"},\"anime_quality_profile_id\":{\"type\":\"integer\"},\"anime_tags\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}",
                 "admin_form": {
                   "fields": [
                     {
                       "key": "service_kind",
                       "label": "Service",
+                      "description": "Detected from the server when it connects.",
                       "control": 6,
                       "required": true,
                       "options": [
@@ -1714,6 +1723,47 @@
                       "default_value": true
                     },
                     {
+                      "key": "monitor",
+                      "label": "Monitor",
+                      "description": "Episodes Sonarr monitors when a series is added. With Search on add on, Sonarr immediately searches every monitored episode that has aired, so All episodes searches a long-running show's entire back catalog. A request for particular seasons monitors and searches only those seasons instead.",
+                      "control": 6,
+                      "default_value": "all",
+                      "options": [
+                        {
+                          "value": "all",
+                          "label": "All episodes"
+                        },
+                        {
+                          "value": "future",
+                          "label": "Future episodes"
+                        },
+                        {
+                          "value": "recent",
+                          "label": "Recent episodes (last 90 days and future)"
+                        },
+                        {
+                          "value": "lastSeason",
+                          "label": "Last season"
+                        },
+                        {
+                          "value": "firstSeason",
+                          "label": "First season"
+                        },
+                        {
+                          "value": "pilot",
+                          "label": "Pilot episode"
+                        }
+                      ],
+                      "show_when": [
+                        {
+                          "field": "service_kind",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
                       "key": "minimum_availability",
                       "label": "Minimum availability",
                       "control": 6,
@@ -1774,6 +1824,21 @@
                       "label": "Season folder",
                       "control": 5,
                       "default_value": true,
+                      "show_when": [
+                        {
+                          "field": "service_kind",
+                          "equals": [
+                            "sonarr"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "metadata_language",
+                      "label": "Metadata language",
+                      "description": "The language Sonarr fetches a new series' titles and descriptions in. Sonarr v5 and later; Sonarr v4 uses English.",
+                      "control": 6,
+                      "dynamic_options": true,
                       "show_when": [
                         {
                           "field": "service_kind",
@@ -1847,9 +1912,11 @@
                         "is_4k",
                         "is_default_4k",
                         "search_on_add",
+                        "monitor",
                         "minimum_availability",
                         "series_type",
-                        "season_folder"
+                        "season_folder",
+                        "metadata_language"
                       ]
                     },
                     {
@@ -1865,23 +1932,54 @@
                   ]
                 }
               }
-            ]
+            ],
+            "request_router": {
+              "supports_seasons": true,
+              "reports_download_progress": true
+            }
           }
-        ]
+        ],
+        "presentation": {
+          "display_name": "Sonarr \u0026 Radarr Requests",
+          "summary": "Route movie and series requests to one or more Sonarr and Radarr instances.",
+          "description_markdown": "Fulfills approved Prairie requests directly through Sonarr and Radarr. Multiple connections can cover HD and 4K libraries, different root folders and quality profiles, tags, search behavior, and dedicated anime overrides.",
+          "setup_markdown": "Install the plugin, then add Sonarr and Radarr connections in Prairie with each service URL and API key. Configure the root folder, quality profile, tags, default and 4K roles, and any anime overrides for each connection. The plugin is stateless; Prairie supplies credentials for every request.",
+          "homepage_url": "https://github.com/prairie-server/prairie-plugin-requests-arr",
+          "source_url": "https://github.com/prairie-server/prairie-plugin-requests-arr",
+          "support_url": "https://github.com/prairie-server/prairie-plugin-requests-arr/issues",
+          "changelog_url": "https://github.com/prairie-server/prairie-plugin-requests-arr/releases",
+          "publisher_name": "Prairie",
+          "publisher_url": "https://github.com/prairie-server",
+          "license_spdx": "AGPL-3.0-only"
+        }
       },
-      "repo_url": "https://github.com/Prairie-Server/prairie-plugins-requests-arr",
-      "checksums_url": "https://github.com/Prairie-Server/prairie-plugins-requests-arr/releases/download/v0.1.0/checksums.txt",
+      "repo_url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr",
+      "checksums_url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr/releases/download/v0.1.16/checksums.txt",
+      "bundle_url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr/releases/download/v0.1.16/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugins-requests-arr/releases/download/v0.1.0/plugin-darwin-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr/releases/download/v0.1.16/plugin-darwin-arm64",
+          "checksum": "8ecdbf70b4780b01ca5a1edd56fbecd6b8153b0e0ca4458e47b671b9f500a244"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr/releases/download/v0.1.16/plugin-freebsd-amd64",
+          "checksum": "c1cf195a7d58511448da497b2ea1c7b6f69d3696ecc3f9f57a230545193776c1"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr/releases/download/v0.1.16/plugin-freebsd-arm64",
+          "checksum": "bbe6ad2c6dbc50ae564aeaf1cae0b27c0ee525e5de94ecfd8016dcfb23687129"
         },
         "linux/amd64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugins-requests-arr/releases/download/v0.1.0/plugin-linux-amd64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr/releases/download/v0.1.16/plugin-linux-amd64",
+          "checksum": "e3b8944ec6fdb2af7922f0b38d5e208475f19e1a26b76a150ad934d34c2cd2ec"
         },
         "linux/arm64": {
-          "url": "https://github.com/Prairie-Server/prairie-plugins-requests-arr/releases/download/v0.1.0/plugin-linux-arm64"
+          "url": "https://github.com/Prairie-Server/prairie-plugin-requests-arr/releases/download/v0.1.16/plugin-linux-arm64",
+          "checksum": "236661f16687f229fbce51f43d4c74795a5c993066dbef011a0f054fd76b69d4"
         }
-      }
+      },
+      "tag": "v0.1.16",
+      "source_commit": "b46440212b928f61254c95b9526f93a719166c0f"
     },
     {
       "manifest": {
